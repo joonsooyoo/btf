@@ -1,0 +1,26 @@
+#IncludeRegexLine: ^[ 	]*[#%][ 	]*(include|import)[ 	]*[<"]([^">]+)([">])
+
+#IncludeRegexScan: ^.*$
+
+#IncludeRegexComplain: ^$
+
+#IncludeRegexTransform: 
+
+../include/KeyCtxManager.hpp
+vector
+-
+string
+-
+
+/home/joon/dev/transcipher/src/KeyCtxManager.cpp
+KeyCtxManager.hpp
+/home/joon/dev/transcipher/src/KeyCtxManager.hpp
+fstream
+-
+stdexcept
+-
+iterator
+-
+sys/stat.h
+-
+

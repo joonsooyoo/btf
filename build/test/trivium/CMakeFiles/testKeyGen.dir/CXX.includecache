@@ -1,0 +1,44 @@
+#IncludeRegexLine: ^[ 	]*[#%][ 	]*(include|import)[ 	]*[<"]([^">]+)([">])
+
+#IncludeRegexScan: ^.*$
+
+#IncludeRegexComplain: ^$
+
+#IncludeRegexTransform: 
+
+../include/Trivium.hpp
+bitset
+-
+vector
+-
+cstdint
+-
+
+../include/util.hpp
+vector
+-
+random
+-
+algorithm
+-
+functional
+-
+
+/home/joon/dev/transcipher/test/trivium/testKeyGen.cpp
+Trivium.hpp
+/home/joon/dev/transcipher/test/trivium/Trivium.hpp
+util.hpp
+/home/joon/dev/transcipher/test/trivium/util.hpp
+iostream
+-
+vector
+-
+random
+-
+algorithm
+-
+iterator
+-
+bitset
+-
+

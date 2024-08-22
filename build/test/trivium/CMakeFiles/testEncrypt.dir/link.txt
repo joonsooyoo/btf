@@ -1,0 +1,1 @@
+/usr/bin/c++    -fno-lto CMakeFiles/testEncrypt.dir/testEncrypt.cpp.o  -o testEncrypt  ../../libtranscipher_lib.a /usr/local/lib/libtfhe-spqlios-fma.so /usr/lib/gcc/x86_64-linux-gnu/9/libgomp.so /usr/lib/x86_64-linux-gnu/libpthread.so 
