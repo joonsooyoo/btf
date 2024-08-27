@@ -13,6 +13,9 @@ add_library(transcipher_lib
     src/Trivium.cpp
     src/KeyCtxManager.cpp
     src/util.cpp
+    src/TFHEHelper.cpp
+    src/homTrivium.cpp
+    src/homTriviumOPT.cpp
 )
 
 # Find the TFHE library

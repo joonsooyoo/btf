@@ -23,7 +23,7 @@ int main() {
     Trivium trivium(key, iv);
 
     // Generate the keystream for encryption
-    std::vector<uint8_t> keyTrivium = trivium.generateKeystream(message.size());
+    std::vector<uint8_t> keyTrivium = trivium.generateKeystream(message.size() * 8);
 
     // Encrypt the message with the generated keystream
     std::vector<uint8_t> symCtx = trivium.encrypt(message, keyTrivium);

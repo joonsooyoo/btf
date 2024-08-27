@@ -17,9 +17,15 @@ public:
 
     // Generate a keystream of a given length
     std::vector<uint8_t> generateKeystream(size_t length);
+   
+    // Print the keystream in a bit-level format
+    void printKeystreamBits(const std::vector<uint8_t>& keystream);
+
+    // Getter for the internal state (for comparison purposes)
+    const std::bitset<288>& getState() const { return state; }
 
 private:
-    std::bitset<288> state;  // 288-bit state
+    std::bitset<288> state;  // by default all bits are init with zeros
 
     // Initialize the state with key and IV
     void initialize(const std::vector<uint8_t>& key, const std::vector<uint8_t>& iv);
@@ -28,7 +34,7 @@ private:
     void cycle();
 
     // Generate the next bit in the keystream
-    uint8_t nextBit();
+    bool nextBit();
 };
 
 #endif // TRIVIUM_HPP

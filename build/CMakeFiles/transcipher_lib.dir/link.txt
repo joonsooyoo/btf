@@ -1,2 +1,0 @@
-/usr/bin/ar qc libtranscipher_lib.a  CMakeFiles/transcipher_lib.dir/src/Trivium.cpp.o CMakeFiles/transcipher_lib.dir/src/KeyCtxManager.cpp.o CMakeFiles/transcipher_lib.dir/src/util.cpp.o
-/usr/bin/ranlib libtranscipher_lib.a

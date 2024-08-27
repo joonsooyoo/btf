@@ -7,7 +7,6 @@
 #include <functional>
 #include <bitset>
 
-
 int main() {
     // Generate an 80-bit key and IV
     std::vector<uint8_t> key = generate_secure_random_vector(10);  // 80 bits
@@ -26,7 +25,7 @@ int main() {
     Trivium trivium(key, iv);
 
     // Generate the keystream for encryption
-    std::vector<uint8_t> keyTrivium = trivium.generateKeystream(message.size());
+    std::vector<uint8_t> keyTrivium = trivium.generateKeystream(message.size() * 8);
 
     // Encrypt the message with the generated keystream
     std::vector<uint8_t> ciphertext = trivium.encrypt(message, keyTrivium);
