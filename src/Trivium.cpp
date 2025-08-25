@@ -19,14 +19,10 @@ void Trivium::initialize(const std::vector<uint8_t>& key, const std::vector<uint
     state[286] = 1;
     state[287] = 1;
 
-//   std::cout << "Trivium State : " << state.to_string() << std::endl;
-
-    for (int i = 0; i < 3; ++i) {
+    for (int i = 0; i < 1152; ++i) {
         cycle();
    }
    
-//   std::cout << "Trivium State : " << state.to_string() << std::endl;
-
 }
 
 
@@ -42,11 +38,10 @@ void Trivium::cycle() {
     t3 ^= (state[285] & state[286]) ^ state[68];
 
     // Shift the state and insert t1, t2, t3 into their new positions
-    // This corresponds to steps (h), (i), (j) in the pseudocode
-    state = (state << 1);  // Shift all bits to the left by 1
-    state[0] = t3;         // Insert t3 into s1 (which is state[0])
-    state[93] = t1;        // Insert t1 into s94 (which is state[93])
-    state[177] = t2;       // Insert t2 into s178 (which is state[177])
+    state = (state << 1);  
+    state[0] = t3;         
+    state[93] = t1;        
+    state[177] = t2;       
  
 }
    
@@ -62,12 +57,12 @@ bool Trivium::nextBit() {
 }
 
 std::vector<uint8_t> Trivium::generateKeystream(size_t length) {
-    size_t byteLength = (length + 7) / 8;  // Calculate the number of bytes needed
+    size_t byteLength = (length + 7) / 8;  
     std::vector<uint8_t> keystream(byteLength, 0);
 
     for (size_t i = 0; i < length; ++i) {
         if (nextBit()) {
-            keystream[i / 8] |= (1 << (i % 8));  // Set the appropriate bit in the byte
+            keystream[i / 8] |= (1 << (i % 8));  
         }
     }
     return keystream;
@@ -100,7 +95,7 @@ std::vector<uint8_t> Trivium::encrypt(const std::vector<uint8_t>& message, const
 
 // Decrypt a message with a given keystream (same as encryption for stream ciphers)
 std::vector<uint8_t> Trivium::decrypt(const std::vector<uint8_t>& ciphertext, const std::vector<uint8_t>& keystream) {
-    return encrypt(ciphertext, keystream);  // Encryption and decryption are symmetric
+    return encrypt(ciphertext, keystream);  
 }
 
 void Trivium::printKeystreamBits(const std::vector<uint8_t>& keystream) {

@@ -8,23 +8,6 @@
 #include <vector>
 #include <cassert> 
 
-void compareKeystreams(const std::vector<uint8_t>& triviumKeystream, const std::vector<uint8_t>& homTriviumKeystream) {
-    bool match = true;
-    for (size_t i = 0; i < triviumKeystream.size(); ++i) {
-        if (triviumKeystream[i] != homTriviumKeystream[i]) {
-            std::cout << "Keystream mismatch at byte " << i << ": Trivium=" 
-                      << std::bitset<8>(triviumKeystream[i]) << ", HomTrivium=" 
-                      << std::bitset<8>(homTriviumKeystream[i]) << std::endl;
-            match = false;
-        }
-    }
-    if (match) {
-        std::cout << "Keystreams match!" << std::endl;
-    } else {
-        std::cout << "Keystreams do not match!" << std::endl;
-    }
-}
-
 int main() {
     // Initialize TFHE parameters and generate key sets
     TFheGateBootstrappingParameterSet* params = TFHEHelper::initializeParams(128);

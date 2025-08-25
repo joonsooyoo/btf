@@ -27,9 +27,8 @@ int main() {
     }
     std::cout << std::endl;
 
-    // Now you can initialize Trivium with these key and IV
     Trivium trivium(key, iv);
-    auto keystream = trivium.generateKeystream(80); // Generate 80 keystream bits
+    auto keystream = trivium.generateKeystream(80); 
 
     std::cout << "Generated Keystream: ";
     for (size_t i = 0; i < keystream.size() * 8; ++i) {

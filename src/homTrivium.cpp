@@ -13,7 +13,7 @@ HomTrivium::HomTrivium(const std::vector<LweSample*>& homKey, const std::vector<
     for (size_t i = 0; i < 288; ++i) {
         state[i] = new_gate_bootstrapping_ciphertext(bk->params);
     }
-    initialize(homKey, homIV);  // Initialize state when object is constructed
+    initialize(homKey, homIV);  
 }
 
 // New constructor with secret key for debugging
@@ -28,16 +28,16 @@ HomTrivium::HomTrivium(const std::vector<LweSample*>& homKey, const std::vector<
         state[i] = new_gate_bootstrapping_ciphertext(bk->params);
     }
 
-    initialize(homKey, homIV);  // Initialize state when object is constructed
+    initialize(homKey, homIV);  
 }
 
 void HomTrivium::initialize(const std::vector<LweSample*>& homKey, const std::vector<LweSample*>& homIV) {
     // Initialize the entire state to encrypted zeros first
     for (size_t i = 0; i < 288; ++i) {
         LweSample* encryptedZero = new_gate_bootstrapping_ciphertext(bk->params);
-        bootsSymEncrypt(encryptedZero, 0, secretKeySet);  // Encrypt 0 using the secret key
-        bootsCOPY(state[287 - i], encryptedZero, bk);     // Use encrypted 0
-        delete_gate_bootstrapping_ciphertext(encryptedZero);  // Clean up
+        bootsSymEncrypt(encryptedZero, 0, secretKeySet);  
+        bootsCOPY(state[287 - i], encryptedZero, bk);     
+        delete_gate_bootstrapping_ciphertext(encryptedZero);  
     }
     // Now, overwrite specific positions with the key and IV values
     // (s1, . . . , s93) ← (k0, . . . , k79, 0, . . . , 0).
@@ -62,59 +62,11 @@ void HomTrivium::initialize(const std::vector<LweSample*>& homKey, const std::ve
     }
 
     // Perform 1152 initialization cycles (if needed)
-    for (int i = 0; i < 3; ++i) {
+    for (int i = 0; i < 1152; ++i) {
         cycle();
     }
 }
 
-//// Initialize the state with key and IV
-//void HomTrivium::initialize(const std::vector<LweSample*>& homKey, const std::vector<LweSample*>& homIV) {
-//    // (s1, . . . , s93) ← (k0, . . . , k79, 0, . . . , 0).
-//    for (size_t i = 0; i < 80; ++i) {
-//        bootsCOPY(state[287 - i], homKey[i], bk);
-//    }
-//    for (size_t i = 80; i < 93; ++i) {
-//        bootsCONSTANT(state[287 - i], 0, bk); // fill with 0
-//    }
-//
-//    // (s94, . . . , s177) ← (IV 0, . . . , IV 79, 0, . . . , 0).
-//    for (size_t i = 0; i < 80; ++i) {
-//        bootsCOPY(state[287 - (93 + i)], homIV[i], bk);
-//    }
-//    for (size_t i = 173; i < 177; ++i) {
-//        bootsCONSTANT(state[287 - (93 + i)], 0, bk); // fill with 0
-//    }
-//
-//    // (s178, . . . , s288) ← (0, . . . , 0, 1, 1, 1).
-//    for (size_t i = 177; i < 285; ++i) {
-//        bootsCONSTANT(state[287 - i], 0, bk); // fill with 0
-//    }
-//    for (size_t i = 285; i < 288; ++i) {
-//        bootsCONSTANT(state[287 - i], 1, bk); // fill with 1
-//    }
-//
-//    // Perform 1152 initialization cycles (if needed)
-//    for (int i = 0; i < 2; ++i) {
-//        cycle();
-//    }
-//}
-
-void testHomomorphicXOR(const TFheGateBootstrappingSecretKeySet* secretKeySet, const LweSample* sample1, const LweSample* sample2) {
-    // Decrypt both samples first
-    uint8_t bit1 = bootsSymDecrypt(sample1, secretKeySet);
-    uint8_t bit2 = bootsSymDecrypt(sample2, secretKeySet);
-    std::cout << "bit1: " << (int)bit1 << ", bit2: " << (int)bit2 << std::endl;
-
-    // Perform homomorphic XOR
-    LweSample* result = new_gate_bootstrapping_ciphertext(secretKeySet->params);
-    bootsXOR(result, sample1, sample2, &secretKeySet->cloud);
-
-    // Decrypt the result and check
-    uint8_t resultBit = bootsSymDecrypt(result, secretKeySet);
-    std::cout << "Expected XOR: " << (int)(bit1 ^ bit2) << ", Homomorphic XOR: " << (int)resultBit << std::endl;
-
-    delete_gate_bootstrapping_ciphertext(result);
-}
 // Perform a single cycle of Trivium homomorphically
 void HomTrivium::cycle() {
     LweSample* t1 = new_gate_bootstrapping_ciphertext(bk->params);
@@ -126,11 +78,7 @@ void HomTrivium::cycle() {
     bootsXOR(t2, state[287 - 161], state[287 - 176], bk);
     bootsXOR(t3, state[287 - 242], state[287 - 287], bk);
 
-    // If secretKeySet is available, decrypt and print the values for debugging
-    if (secretKeySet) {
-        testHomomorphicXOR(secretKeySet, state[287 - 161], state[287 - 176]);  // Direct XOR test
-    }   
-    // Update t1, t2, t3 with additional XORs and ANDs
+   // Update t1, t2, t3 with additional XORs and ANDs
     LweSample* temp1 = new_gate_bootstrapping_ciphertext(bk->params);
     LweSample* temp2 = new_gate_bootstrapping_ciphertext(bk->params);
 
@@ -196,6 +144,18 @@ std::vector<LweSample*> HomTrivium::generateKeystream(size_t length) {
     return keystream;
 }
 
+// Homomorphic encryption/decryption (since it's symmetric, it's the same function)
+std::vector<LweSample*> HomTrivium::homEncryptDecrypt(const std::vector<LweSample*>& data, const std::vector<LweSample*>& keystream) const {
+    std::vector<LweSample*> result(data.size());
+
+    for (size_t i = 0; i < data.size(); ++i) {
+        result[i] = new_gate_bootstrapping_ciphertext(bk->params);
+        bootsXOR(result[i], data[i], keystream[i], bk);
+    }
+
+    return result;
+}
+
 // Function to decrypt and print intermediate values for debugging
 void HomTrivium::decryptAndPrint(const char* label, LweSample* sample) const {
     if (secretKeySet) {
@@ -208,7 +168,7 @@ void HomTrivium::decryptAndPrint(const char* label, LweSample* sample) const {
 void HomTrivium::printStateDetails() const {
     for (size_t i = 0; i < state.size(); ++i) {
         std::cout << "State " << 287 - i << ": " << std::endl;
-        std::cout << "a[0] = " << state[i]->a[0] << ", ";  // Access the first coefficient for demonstration
+        std::cout << "a[0] = " << state[i]->a[0] << ", ";  
         std::cout << "b = " << state[i]->b << ", ";
         std::cout << "current_variance = " << state[i]->current_variance << std::endl;
     }

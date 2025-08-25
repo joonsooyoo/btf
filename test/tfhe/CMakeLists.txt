@@ -1,3 +1,0 @@
-add_executable(testTFHEKeyGen testTFHEKeyGen.cpp)
-target_link_libraries(testTFHEKeyGen PRIVATE transcipher_lib)
-

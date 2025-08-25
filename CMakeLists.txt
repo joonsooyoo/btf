@@ -11,15 +11,22 @@ include_directories(include)
 # Add the main library with all related source files
 add_library(transcipher_lib
     src/Trivium.cpp
-    src/KeyCtxManager.cpp
     src/util.cpp
     src/TFHEHelper.cpp
     src/homTrivium.cpp
-    src/homTriviumOPT.cpp
+    src/utilBTF.cpp
+    src/btfKeyDist.cpp
+#    src/btfInit.cpp
+#    src/btfRegister.cpp
+#    src/btfVerify.cpp
 )
 
 # Find the TFHE library
 find_library(TFHE_LIB tfhe-spqlios-fma REQUIRED)
+
+# Find OpenSSL
+find_package(OpenSSL REQUIRED)
+include_directories(${OPENSSL_INCLUDE_DIR})
 
 # Find OpenMP
 find_package(OpenMP REQUIRED)
@@ -39,10 +46,10 @@ if(OpenMP_CXX_FOUND)
         message(WARNING "Unknown compiler. Falling back to standard OpenMP.")
         target_compile_options(transcipher_lib PUBLIC -fopenmp)
     endif()
-    target_link_libraries(transcipher_lib PUBLIC ${TFHE_LIB} OpenMP::OpenMP_CXX)
+    target_link_libraries(transcipher_lib PUBLIC ${TFHE_LIB} OpenMP::OpenMP_CXX ${OPENSSL_LIBRARIES})
 else()
     message(FATAL_ERROR "OpenMP not found.")
-    target_link_libraries(transcipher_lib PUBLIC ${TFHE_LIB})
+    target_link_libraries(transcipher_lib PUBLIC ${TFHE_LIB} ${OPENSSL_LIBRARIES})
 endif()
 
 # Add subdirectory for tests

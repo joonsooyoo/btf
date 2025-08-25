@@ -22,25 +22,17 @@ int main() {
 
     printTriviumState(trivium);
 
-//    // Encode the IV into LweSamples (plaintext encoding)
-//    std::vector<LweSample*> encodedIV = encodeToLweSamples(iv, secretKeySet->params->in_out_params);
-    
-    // Encrypt the IV using the secret key (instead of using encodeToLweSamples)
+   // Encrypt the IV using the secret key (instead of using encodeToLweSamples)
     std::vector<LweSample*> encryptedIV = symEncryptKey(iv, secretKeySet);
 
     // Encrypt the key using the secret key
     std::vector<LweSample*> encryptedKey = symEncryptKey(key, secretKeySet);
 
-std::cout << "ok" << std::endl;
     // Initialize HomTrivium
     HomTrivium homTriviumInstance(encryptedKey, encryptedIV, &secretKeySet->cloud, secretKeySet);
 
-std::cout << "ok" << std::endl;
     printHomTriviumState(homTriviumInstance, secretKeySet);
 
-    // Print state details
-//    homTriviumInstance.printStateDetails();
- 
     // Compare states
     if (compareStates(trivium, homTriviumInstance, secretKeySet)) {
         std::cout << "States match!" << std::endl;
